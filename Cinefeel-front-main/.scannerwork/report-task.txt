@@ -1,0 +1,7 @@
+organization=cinefeel-team
+projectKey=Cinefeel-Team_Cinefeel-front
+serverUrl=https://sonarcloud.io
+serverVersion=8.0.0.64581
+dashboardUrl=https://sonarcloud.io/dashboard?id=Cinefeel-Team_Cinefeel-front
+ceTaskId=AZeCZuCi-YoT-2p61doy
+ceTaskUrl=https://sonarcloud.io/api/ce/task?id=AZeCZuCi-YoT-2p61doy

@@ -1,0 +1,14 @@
+* {
+  scroll-behavior: smooth;
+}
+
+@media screen and (max-width: 960px) {
+  h1 {
+    font-size: 26px;
+    line-height: 26px;
+  }
+}
+
+button {
+  text-transform: none !important;
+}

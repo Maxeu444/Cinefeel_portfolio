@@ -1,0 +1,61 @@
+name: CI Backend
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+
+jobs:
+  build-and-analyze:
+    runs-on: ubuntu-latest
+
+    env:
+      #Informations de connexion à la bdd
+      SPRING_DATASOURCE_URL: jdbc:mysql://sql3.minestrator.com:3306/minesr_4Ocu2ie4?serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: ${{ secrets.DB_USERNAME }}
+      SPRING_DATASOURCE_PASSWORD: ${{ secrets.DB_PASSWORD }}
+
+      # Clé api TMDB
+      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+      TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+      SECURITY_JWT_SECRET_KEY: ${{ secrets.JWT_SECRET_KEY }}
+
+      URL_ORIGIN_FRONT: https://cinefeel-front.onrender.com/
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Cache Maven packages
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.m2/repository
+            !~/.m2/repository/org/sonarsource
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-maven-
+
+      - name: Give permission to Maven wrapper
+        run: chmod +x ./mvnw
+
+      - name: Build & Test
+
+        run: |
+          chmod +x ./mvnw
+          ./mvnw clean verify
+
+      - name: SonarCloud analysis
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_BACK }}
+        run: |
+          ./mvnw sonar:sonar \
+            -Dsonar.projectKey=cinefeel-api \
+            -Dsonar.organization=cinefeel-team \
+            -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.login=${{ secrets.SONAR_TOKEN_BACK }}
